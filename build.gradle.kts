@@ -2,6 +2,7 @@ import org.sourcegrade.jagr.gradle.task.grader.GraderRunTask
 
 plugins {
     alias(libs.plugins.algomate)
+    alias(libs.plugins.style)
 }
 
 submission {
@@ -12,9 +13,9 @@ submission {
     // studentId = "ab12cdef"
     // firstName = "sol_first"
     // lastName = "sol_last"
-    studentId = ""
-    firstName = ""
-    lastName = ""
+    studentId = "a"
+    firstName = "a"
+    lastName = "a"
 
     // Optionally require own tests for mainBuildSubmission task. Default is false
     requireTests = false
@@ -22,12 +23,4 @@ submission {
 
 dependencies {
     implementation(libs.fopbot)
-}
-
-tasks {
-    withType<GraderRunTask> {
-        doFirst {
-            throw GradleException("No public tests are provided for this exercise. For more information, please refer to the Moodle section 'Übungen' -> 'Informationen zu Tests'.")
-        }
-    }
 }
