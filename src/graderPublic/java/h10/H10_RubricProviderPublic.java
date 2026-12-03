@@ -65,12 +65,12 @@ public class H10_RubricProviderPublic implements RubricProvider {
                     Criterion.builder()
                         .shortDescription("H10.3.2 | limit - Weniger ist mehr")
                         .addChildCriteria(
-                            criterionPrivate("limit hat korrekt beschränkte Typparameter.", 2)
+                            criterionPrivate("limit hat korrekt beschränkte Typparameter.", 3)
                         ).build(),
                     Criterion.builder()
                         .shortDescription("H10.3.3 | sortedObj - Ordnung mit Seiteneffekten")
                         .addChildCriteria(
-                            criterionPrivate("sortedObj hat korrekt beschränkte Typparameter.", 2)
+                            criterionPrivate("sortedObj hat korrekt beschränkte Typparameter.", 1)
                         ).build(),
                     Criterion.builder()
                         .shortDescription("H10.3.4 | sortedFunc - Funktional sortiert, sauber serviert")

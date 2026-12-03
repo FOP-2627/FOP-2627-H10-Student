@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.Answers;
 import org.mockito.MockedConstruction;
+import org.mockito.stubbing.Answer;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 import org.tudalgo.algoutils.tutor.general.match.Matcher;
 import org.tudalgo.algoutils.tutor.general.reflections.BasicMethodLink;
@@ -52,7 +53,7 @@ public class H10_5Pub {
             .filter(CtVariable.class::isInstance)
             .map(CtVariable.class::cast)
             // we have to resort to the string name due to jagr breaking this predicate of we simply compare types for some reason
-            .filter(x -> x.getType().getSimpleName().equals(type.getSimpleName()))
+            .filter(x -> x.getType().toString().equals(type.toString()))
             .toList();
         assertNotEquals(0, declarations.size(), emptyContext(), r -> "There is no variable declaration of type " + type);
     }
@@ -124,14 +125,18 @@ public class H10_5Pub {
                     return x.callRealMethod();
                 }))
             ) {
-                assertionMock.when(() -> Assertions.assertNull(any())).thenAnswer(x -> {
+                Answer<?> answer = x -> {
                     final var cals = calMock.constructed();
                     assertEquals(1, cals.size(), emptyContext(), r -> "Not exactly one MeetingCalendar object constructed before calling assertNull");
                     final var arr = (Object[]) getField(objects, getField(entries, cals.getFirst()));
                     assertEquals(1, arr.length, emptyContext(), r -> "More than one meeting in calendar when calling assertNull");
                     assertTrue(((MilestoneMeeting) arr[0]).isFull(), emptyContext(), r -> "Meeting in calendar is not full when calling assertNull");
                     return x.callRealMethod();
-                });
+                };
+                assertionMock.when(() -> Assertions.assertNull(any())).thenAnswer(answer);
+                assertionMock.when(() -> Assertions.assertNull(any(), anyString())).thenAnswer(answer);
+                //noinspection unchecked safety: method can only be called with string supplier
+                assertionMock.when(() -> Assertions.assertNull(any(), any(Supplier.class))).thenAnswer(answer);
                 call(new CalendarTest()::testFindFirstMatching);
                 // assert the 3 meetings were added during test
                 final var addedObjects = getAdded(queueMock);
