@@ -1,5 +1,5 @@
 [plugins]
-algomate = { id = "org.tudalgo.algomate", version = "0.8.1" }
+algomate = { id = "org.tudalgo.algomate", version = "0.8.2" }
 style = { id = "org.sourcegrade.style", version = "3.0.0" }
 
 [libraries]
