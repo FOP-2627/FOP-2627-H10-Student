@@ -13,9 +13,9 @@ submission {
     // studentId = "ab12cdef"
     // firstName = "sol_first"
     // lastName = "sol_last"
-    studentId = "a"
-    firstName = "a"
-    lastName = "a"
+    studentId = ""
+    firstName = ""
+    lastName = ""
 
     // Optionally require own tests for mainBuildSubmission task. Default is false
     requireTests = false
